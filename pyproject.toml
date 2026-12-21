@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vobench"
+version = "0.1.0"
+description = "Classical visual odometry (ORB / SIFT / KLT, RGB-D PnP and monocular) benchmarked on TUM RGB-D"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Yusuf Erkan" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "opencv-python-headless>=4.8"]
+
+[project.optional-dependencies]
+figures = ["matplotlib>=3.7"]
+dev = ["pytest>=7", "matplotlib>=3.7"]
+
+[project.scripts]
+vobench = "vobench.cli:main"
+
+[tool.setuptools]
+packages = ["vobench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
